@@ -1,0 +1,135 @@
+---
+title: "Evaluating College Football Transfer Receivers"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Evaluating College Football Transfer Receivers}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>")
+library(footballAnalytics)
+```
+
+## Introduction
+
+The footballAnalytics package supports college football
+player personnel departments, scouts, and analysts in
+evaluating wide receivers transferring from Group-of-Six
+(G6) to Power-Four (P4) programs.
+
+The package combines receiving statistics, historical
+transfer comparisons, peer evaluations, and automated
+scouting reports to provide additional context alongside
+traditional film evaluation.
+
+## Use Case 1: Exploring Historical Transfers
+
+The included model_data dataset contains 67 historical
+wide receiver transfers from 2023 through 2025, with
+78 variables describing player performance.
+
+```{r historical-data}
+data(model_data)
+dim(model_data)
+head(model_data[, c("player_name", "g6_grade",
+                    "p4_target_yards")])
+summary(model_data$g6_grade)
+```
+
+A scatterplot can help users examine the relationship
+between receiving grades before transferring and
+receiving production after transferring.
+
+```{r historical-plot, fig.width=7, fig.height=4}
+plot(model_data$g6_grade,
+     model_data$p4_target_yards,
+     xlab = "G6 Receiving Grade",
+     ylab = "P4 Receiving Yards",
+     main = "Historical Transfer Performance",
+     pch = 19, col = "steelblue")
+```
+
+The variation in outcomes illustrates why receiving
+grade alone should not be treated as a precise predictor
+of future production.
+
+## Use Case 2: Evaluating a Transfer Prospect
+
+Suppose a recruiting department is evaluating a receiver
+with an 82.5 receiving grade, 2.75 yards per receiving
+snap, and 425 receiving snaps.
+
+First, identify five comparable historical transfers.
+
+```{r historical-comparisons}
+find_wr_comparisons(grade = 82.5, n = 5)
+```
+
+Next, evaluate how the prospect compares with historical
+peers in receiving efficiency and playing experience.
+
+```{r peer-evaluation}
+compare_wr_profile(82.5, 2.75, 425)
+```
+
+The complete evaluation combines historical production
+outcomes with peer comparisons.
+
+```{r complete-evaluation}
+evaluation <- complete_wr_evaluation(
+  "Example Receiver", 82.5, 2.75, 425
+)
+```
+
+These results can help scouts contextualize a prospect
+before conducting further film evaluation.
+
+## Use Case 3: Generating a Scouting Report
+
+Recruiting departments may need to communicate evaluation
+results to coaches who do not regularly work with R.
+The generate_wr_reports function creates HTML scouting
+reports and supporting visualizations.
+
+```{r generate-reports}
+report_dir <- tempfile("scouting_reports_")
+dir.create(report_dir)
+withr::with_dir(report_dir, {
+  generate_wr_reports(
+    "Example Receiver", 82.5, 2.75, 425
+  )
+})
+list.files(report_dir)
+```
+
+The resulting scouting card provides a concise overview,
+while the detailed report includes additional historical
+comparisons and visualizations.
+
+To reproduce a visualization with different inputs,
+consider another hypothetical prospect.
+
+```{r alternative-prospect, fig.width=7, fig.height=4}
+peers <- find_wr_comparisons(grade = 85, n = 5)
+barplot(peers$p4_target_yards,
+        names.arg = seq_len(nrow(peers)),
+        xlab = "Historical Comparison",
+        ylab = "P4 Receiving Yards",
+        main = "Historical Comparisons for an 85 Grade",
+        col = "steelblue")
+```
+
+## Limitations and Interpretation
+
+The historical dataset is relatively small, and transfer
+outcomes are influenced by injuries, playing opportunities,
+offensive systems, competition, and other factors.
+
+Historical comparisons should therefore be interpreted
+as descriptive context rather than guaranteed predictions
+of future performance.
+
+The package is intended to supplement, not replace,
+traditional scouting and film evaluation.

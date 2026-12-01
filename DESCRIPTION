@@ -1,14 +1,11 @@
 Package: footballAnalytics
-Title: Football Receiving Analytics
-Version: 0.0.0.9000
+Title: College Football Receiving and Transfer Analytics
+Version: 0.1.0
 Authors@R:
     person("William", "Wachhorst",
            email = "williamwachhorst2027@u.northwestern.edu",
            role = c("aut", "cre"))
-Description: Provides simple functions for analyzing football
-    receiving performance. Includes calculations for yards per
-    reception and catch rate to support player evaluation and
-    sports analytics.
+Description: Provides tools for evaluating college football wide receivers with an emphasis on Group-of-Six to Power-Four transfers. Includes receiving metrics, player evaluation scores, historical transfer comparisons, production summaries, peer percentile analysis, and automated HTML scouting reports with visualizations. Includes a dataset of 67 historical wide receiver transfers from 2023 through 2025.
 License: MIT + file LICENSE
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
@@ -22,3 +19,12 @@ Imports:
 Depends: 
     R (>= 3.5)
 LazyData: true
+Suggests: 
+    knitr,
+    rmarkdown,
+    testthat (>= 3.0.0),
+    withr
+Config/testthat/edition: 3
+VignetteBuilder: knitr
+URL: https://github.com/williamwachhorst2027/MSDS-Package-Project-Wachhorst, https://williamwachhorst2027.github.io/MSDS-Package-Project-Wachhorst/
+BugReports: https://github.com/williamwachhorst2027/MSDS-Package-Project-Wachhorst/issues
